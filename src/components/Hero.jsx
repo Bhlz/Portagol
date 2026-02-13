@@ -133,7 +133,7 @@ export default function Hero() {
 
         <div className="hero-3d">
           <div className="hero-3d-container">
-            <SoccerBall3D height="550px" />
+            <SoccerBall3D height="100%" />
           </div>
         </div>
       </div>
@@ -273,6 +273,7 @@ export default function Hero() {
         .hero-3d-container {
           width: 100%;
           max-width: 600px;
+          height: 550px;
           position: relative;
         }
 
@@ -281,12 +282,8 @@ export default function Hero() {
             grid-template-columns: 1fr;
             text-align: center;
           }
-          .hero-content {
-            order: 2;
-          }
-          .hero-3d {
-            order: 1;
-          }
+          /* Removed order: 2 for hero-content */
+          /* Removed order: 1 for hero-3d */
           .hero-sub {
             margin-left: auto;
             margin-right: auto;
@@ -299,6 +296,7 @@ export default function Hero() {
           }
           .hero-3d-container {
             max-width: 380px;
+            height: 350px; /* Smaller height for mobile */
             margin: 0 auto;
           }
         }

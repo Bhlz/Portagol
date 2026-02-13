@@ -109,7 +109,7 @@ function Coaster({ color = '#1B8A4A', accentColor = '#F5C518', rotate = true }) 
             </mesh>
 
             {/* Rubber base */}
-            <mesh position={[0, -0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <mesh position={[0, -0.005, 0]}>
                 <cylinderGeometry args={[1.15, 1.15, 0.02, 64]} />
                 <meshStandardMaterial
                     color="#1A1A1D"
