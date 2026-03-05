@@ -3,7 +3,7 @@
    Mundial 2026 Landing Page
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+/* Fonts are loaded via <link> in index.html (non-blocking). No @import here. */
 
 /* ---- CSS Variables ---- */
 :root {

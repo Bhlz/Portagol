@@ -8,28 +8,28 @@ const collections = [
   {
     title: 'Clásico Estadio',
     desc: 'Minimal, limpio, elegante. Para quien quiere premium sin ruido.',
-    gradient: 'linear-gradient(135deg, #1a2a1a, #0d1a12)',
+    gradient: 'linear-gradient(135deg, #e8f5ec, #d4edda)',
     accent: '#1B8A4A',
     emoji: '🏟️',
   },
   {
     title: 'Fiesta Tricolor',
     desc: 'Colores vivos + energía. La mesa se vuelve celebración.',
-    gradient: 'linear-gradient(135deg, #2a1a10, #1a1510)',
+    gradient: 'linear-gradient(135deg, #fef9e7, #fdf3cd)',
     accent: '#F5C518',
     emoji: '🎉',
   },
   {
     title: 'Noche de Partido',
     desc: 'Oscuro premium + detalles brillantes. Perfecto para sala/bar.',
-    gradient: 'linear-gradient(135deg, #0d0d18, #1a1a2a)',
+    gradient: 'linear-gradient(135deg, #e8f0fe, #d4e4fc)',
     accent: '#2563EB',
     emoji: '🌙',
   },
   {
     title: 'Personalizado',
     desc: 'Tu nombre, tu número, tu frase. Hecho para tu crew.',
-    gradient: 'linear-gradient(135deg, #1a0d0d, #2a1a1a)',
+    gradient: 'linear-gradient(135deg, #fce8e8, #f8d4d4)',
     accent: '#DC2626',
     emoji: '✏️',
   },
@@ -139,7 +139,7 @@ export default function Collection() {
           flex-shrink: 0;
           border-radius: var(--radius-lg);
           background: var(--bg-card);
-          border: 1px solid rgba(255,255,255,0.06);
+          border: 1px solid rgba(0,0,0,0.08);
           overflow: hidden;
           position: relative;
           transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s;
@@ -147,7 +147,7 @@ export default function Collection() {
         }
         .collection-card:hover {
           transform: translateY(-8px) rotateX(2deg);
-          box-shadow: 0 24px 72px rgba(0,0,0,0.5);
+          box-shadow: 0 24px 72px rgba(0,0,0,0.12);
         }
         .collection-card-visual {
           height: 220px;
@@ -168,7 +168,7 @@ export default function Collection() {
           width: 100px;
           height: 100px;
           border-radius: 50%;
-          background: rgba(255,255,255,0.05);
+          background: rgba(0,0,0,0.06);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -185,12 +185,12 @@ export default function Collection() {
           width: 30px;
           height: 30px;
           border-radius: 50%;
-          background: rgba(255,255,255,0.08);
+          background: rgba(0,0,0,0.06);
         }
         .collection-card-shine {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+          background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
           opacity: 0;
           transition: opacity 0.5s;
         }
@@ -203,7 +203,7 @@ export default function Collection() {
         .collection-card-title {
           font-size: 1.2rem;
           margin-bottom: var(--space-sm);
-          color: var(--white);
+          color: var(--text-primary);
         }
         .collection-card-desc {
           font-size: 0.9rem;

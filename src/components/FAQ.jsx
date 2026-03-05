@@ -125,7 +125,7 @@ export default function FAQ() {
           transition: color 0.3s;
         }
         .faq-question:hover {
-          color: var(--yellow);
+          color: var(--green);
         }
         .faq-icon {
           font-size: 1.3rem;
@@ -135,7 +135,7 @@ export default function FAQ() {
           transition: color 0.3s;
         }
         .faq-item--open .faq-icon {
-          color: var(--yellow);
+          color: var(--green);
         }
         .faq-answer {
           overflow: hidden;

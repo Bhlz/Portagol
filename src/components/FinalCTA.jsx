@@ -89,6 +89,7 @@ export default function FinalCTA() {
           padding: var(--space-5xl) var(--space-xl);
           position: relative;
           overflow: hidden;
+          background: linear-gradient(180deg, #FFFFFF 0%, #f0faf4 50%, #FFFFFF 100%);
         }
         .final-ribbons {
           position: absolute;
@@ -102,7 +103,7 @@ export default function FinalCTA() {
           width: 600px;
           height: 600px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(27, 138, 74, 0.08) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(27, 138, 74, 0.12) 0%, transparent 70%);
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
@@ -114,7 +115,7 @@ export default function FinalCTA() {
           left: -100%;
           width: 200%;
           height: 100%;
-          background: linear-gradient(90deg, transparent 45%, rgba(255,255,255,0.03) 50%, transparent 55%);
+          background: linear-gradient(90deg, transparent 45%, rgba(255,255,255,0.06) 50%, transparent 55%);
           animation: sweepFinal 6s ease-in-out infinite;
           pointer-events: none;
         }

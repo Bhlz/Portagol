@@ -78,8 +78,8 @@ export default function ProductDetails() {
           {/* Features */}
           <div className="pd-features">
             {features.map((f, i) => (
-              <div key={i} className="pd-feature card">
-                <div className="pd-feature-icon" style={{ background: `${f.color}15`, color: f.color }}>
+              <div key={i} className="pd-feature card" style={{ borderLeft: `3px solid ${f.color}` }}>
+                <div className="pd-feature-icon" style={{ background: `${f.color}12`, color: f.color }}>
                   <span>{f.icon}</span>
                 </div>
                 <div className="pd-feature-num" style={{ color: f.color }}>0{i + 1}</div>
@@ -149,7 +149,7 @@ export default function ProductDetails() {
         }
         .pd-feature-title {
           margin-bottom: var(--space-sm);
-          color: var(--white);
+          color: var(--text-primary);
           font-size: 1.3rem;
         }
         .pd-feature-text {

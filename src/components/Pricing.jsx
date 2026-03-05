@@ -127,11 +127,11 @@ export default function Pricing() {
         }
         .pricing-toggle {
           display: inline-flex;
-          background: var(--carbon-700);
+          background: #F0F0F2;
           border-radius: var(--radius-full);
           padding: 4px;
           margin-top: var(--space-xl);
-          border: 1px solid rgba(255,255,255,0.06);
+          border: 1px solid rgba(0,0,0,0.06);
         }
         .pricing-tab {
           position: relative;
@@ -144,7 +144,7 @@ export default function Pricing() {
           z-index: 1;
         }
         .pricing-tab--active {
-          color: var(--white);
+          color: #FFFFFF;
         }
         .pricing-tab-bg {
           position: absolute;
@@ -171,7 +171,7 @@ export default function Pricing() {
         .pricing-card--highlight {
           opacity: 1;
           transform: scale(1.04);
-          border-color: rgba(255,255,255,0.12);
+          border-color: rgba(0,0,0,0.12);
         }
         .pricing-card--featured {
           border-color: var(--green);
@@ -194,14 +194,14 @@ export default function Pricing() {
         .pricing-plan-name {
           font-size: 1.3rem;
           margin-bottom: var(--space-md);
-          color: var(--white);
+          color: var(--text-primary);
         }
         .pricing-price {
           font-family: var(--font-heading);
           font-size: 2.2rem;
           font-weight: 900;
           margin-bottom: var(--space-lg);
-          background: linear-gradient(135deg, var(--white) 0%, var(--carbon-100) 100%);
+          background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;

@@ -1,52 +1,60 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, lazy, Suspense } from 'react';
 import gsap from 'gsap';
-import SoccerBall3D from './SoccerBall3D';
+
+// Lazy-load the 3D scene so Three.js doesn't block the initial text render
+const SoccerBall3D = lazy(() => import('./SoccerBall3D'));
 
 export default function Hero() {
-  const sectionRef = useRef(null);
-  const h1Ref = useRef(null);
-  const subRef = useRef(null);
-  const bulletsRef = useRef(null);
-  const ctaRef = useRef(null);
+  const sectionRef  = useRef(null);
+  const h1Ref       = useRef(null);
+  const subRef      = useRef(null);
+  const bulletsRef  = useRef(null);
+  const ctaRef      = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 });
+      const tl = gsap.timeline({ delay: 0.2 });
 
+      // Removed filter:'blur()' — blur animations force expensive GPU compositing
+      // on every frame. Pure transform+opacity is fully GPU-accelerated with zero
+      // layout/paint cost, which is identical visually at landing-page speeds.
       tl.from(h1Ref.current, {
-        y: 60,
+        y: 50,
         opacity: 0,
-        filter: 'blur(12px)',
-        duration: 1.2,
+        duration: 0.9,
         ease: 'expo.out',
+        force3D: true,
       })
         .from(subRef.current, {
-          y: 40,
+          y: 35,
           opacity: 0,
-          filter: 'blur(8px)',
-          duration: 1,
-          ease: 'expo.out',
-        }, '-=0.7')
-        .from(bulletsRef.current?.children || [], {
-          y: 30,
-          opacity: 0,
-          stagger: 0.12,
           duration: 0.8,
           ease: 'expo.out',
+          force3D: true,
         }, '-=0.5')
-        .from(ctaRef.current?.children || [], {
-          y: 20,
+        .from(bulletsRef.current?.children || [], {
+          y: 25,
           opacity: 0,
           stagger: 0.1,
           duration: 0.7,
           ease: 'expo.out',
+          force3D: true,
         }, '-=0.4')
-        .from('.hero-3d', {
-          scale: 0.8,
+        .from(ctaRef.current?.children || [], {
+          y: 20,
           opacity: 0,
-          duration: 1.4,
+          stagger: 0.08,
+          duration: 0.6,
           ease: 'expo.out',
-        }, '-=1.2');
+          force3D: true,
+        }, '-=0.3')
+        .from('.hero-3d', {
+          scale: 0.85,
+          opacity: 0,
+          duration: 1.1,
+          ease: 'expo.out',
+          force3D: true,
+        }, '-=0.9');
     }, sectionRef);
 
     return () => ctx.revert();
@@ -60,11 +68,11 @@ export default function Hero() {
   return (
     <section ref={sectionRef} className="hero" id="hero">
       {/* SVG Ribbons background */}
-      <svg className="hero-ribbons" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none">
+      <svg className="hero-ribbons" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#F5C518" />
-            <stop offset="50%" stopColor="#2563EB" />
+            <stop offset="0%"   stopColor="#F5C518" />
+            <stop offset="50%"  stopColor="#2563EB" />
             <stop offset="100%" stopColor="#DC2626" />
           </linearGradient>
         </defs>
@@ -86,10 +94,10 @@ export default function Hero() {
         />
       </svg>
 
-      {/* Glow orbs */}
-      <div className="hero-glow hero-glow--yellow" />
-      <div className="hero-glow hero-glow--blue" />
-      <div className="hero-glow hero-glow--green" />
+      {/* Glow orbs — decorative only, pointer-events disabled */}
+      <div className="hero-glow hero-glow--yellow" aria-hidden="true" />
+      <div className="hero-glow hero-glow--blue"   aria-hidden="true" />
+      <div className="hero-glow hero-glow--green"  aria-hidden="true" />
 
       <div className="hero-inner">
         <div className="hero-content">
@@ -121,7 +129,7 @@ export default function Hero() {
           <div ref={ctaRef} className="hero-ctas">
             <button className="btn btn-primary hero-btn" data-hover onClick={() => scrollTo('#personaliza')}>
               Ordena tu set 2026
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
@@ -133,7 +141,10 @@ export default function Hero() {
 
         <div className="hero-3d">
           <div className="hero-3d-container">
-            <SoccerBall3D height="100%" />
+            {/* Suspense boundary: text renders immediately; canvas streams in after */}
+            <Suspense fallback={<div className="hero-3d-placeholder" aria-hidden="true" />}>
+              <SoccerBall3D height="100%" />
+            </Suspense>
           </div>
         </div>
       </div>
@@ -167,27 +178,22 @@ export default function Hero() {
           border-radius: 50%;
           filter: blur(120px);
           pointer-events: none;
+          will-change: transform;
         }
         .hero-glow--yellow {
-          width: 500px;
-          height: 500px;
+          width: 500px; height: 500px;
           background: rgba(245, 197, 24, 0.08);
-          top: 10%;
-          right: 15%;
+          top: 10%; right: 15%;
         }
         .hero-glow--blue {
-          width: 400px;
-          height: 400px;
+          width: 400px; height: 400px;
           background: rgba(37, 99, 235, 0.06);
-          bottom: 15%;
-          left: 10%;
+          bottom: 15%; left: 10%;
         }
         .hero-glow--green {
-          width: 350px;
-          height: 350px;
+          width: 350px; height: 350px;
           background: rgba(27, 138, 74, 0.05);
-          top: 40%;
-          left: 35%;
+          top: 40%; left: 35%;
         }
         .hero-inner {
           max-width: var(--max-width);
@@ -199,6 +205,13 @@ export default function Hero() {
           position: relative;
           z-index: 2;
           width: 100%;
+        }
+        /* will-change promotes animated elements to their own GPU layer */
+        .hero-title,
+        .hero-sub,
+        .hero-bullets,
+        .hero-ctas {
+          will-change: transform, opacity;
         }
         .hero-title {
           display: flex;
@@ -233,9 +246,7 @@ export default function Hero() {
           max-width: 500px;
           line-height: 1.7;
         }
-        .hero-sub strong {
-          color: var(--green);
-        }
+        .hero-sub strong { color: var(--green); }
         .hero-bullets {
           display: flex;
           flex-direction: column;
@@ -269,6 +280,7 @@ export default function Hero() {
           display: flex;
           align-items: center;
           justify-content: center;
+          will-change: transform, opacity;
         }
         .hero-3d-container {
           width: 100%;
@@ -276,27 +288,27 @@ export default function Hero() {
           height: 550px;
           position: relative;
         }
+        .hero-3d-placeholder {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          background: radial-gradient(circle at 50% 40%, rgba(27,138,74,0.08), transparent 70%);
+        }
 
         @media (max-width: 900px) {
           .hero-inner {
             grid-template-columns: 1fr;
             text-align: center;
           }
-          /* Removed order: 2 for hero-content */
-          /* Removed order: 1 for hero-3d */
           .hero-sub {
             margin-left: auto;
             margin-right: auto;
           }
-          .hero-bullets {
-            align-items: center;
-          }
-          .hero-ctas {
-            justify-content: center;
-          }
+          .hero-bullets { align-items: center; }
+          .hero-ctas    { justify-content: center; }
           .hero-3d-container {
             max-width: 380px;
-            height: 350px; /* Smaller height for mobile */
+            height: 350px;
             margin: 0 auto;
           }
         }

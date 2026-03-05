@@ -151,7 +151,7 @@ export default function Process() {
         }
         .process-step-title {
           font-size: 1.1rem;
-          color: var(--white);
+          color: var(--text-primary);
           margin-bottom: var(--space-xs);
         }
         .process-step-desc {
