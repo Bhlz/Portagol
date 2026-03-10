@@ -64,7 +64,12 @@ export default function FAQ() {
                 data-hover
               >
                 <span className="faq-q-text">{faq.q}</span>
-                <span className="faq-icon">{openIndex === i ? '−' : '+'}</span>
+                <span className="faq-icon">
+                  {openIndex === i
+                    ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  }
+                </span>
               </button>
               <AnimatePresence>
                 {openIndex === i && (
@@ -125,7 +130,7 @@ export default function FAQ() {
           transition: color 0.3s;
         }
         .faq-question:hover {
-          color: var(--green);
+          color: #D4AF37;
         }
         .faq-icon {
           font-size: 1.3rem;
@@ -135,7 +140,7 @@ export default function FAQ() {
           transition: color 0.3s;
         }
         .faq-item--open .faq-icon {
-          color: var(--green);
+          color: #D4AF37;
         }
         .faq-answer {
           overflow: hidden;

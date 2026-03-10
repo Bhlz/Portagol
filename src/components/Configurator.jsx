@@ -15,21 +15,21 @@ const MATERIALS = [
     name: 'Corcho Premium',
     desc: 'Natural, cálido, clásico. El favorito para el hogar.',
     price: 0,
-    icon: '🪵',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>,
   },
   {
     id: 'mdf',
     name: 'MDF Sellado',
     desc: 'Extra durabilidad con acabado sellado resistente al agua.',
     price: 20,
-    icon: '🛡️',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
   },
   {
     id: 'acrylic',
     name: 'Acrílico Frost',
     desc: 'Translúcido, moderno, premium. Efecto hielo elegante.',
     price: 45,
-    icon: '💎',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>,
     badge: 'Pro',
   },
 ];
@@ -59,11 +59,11 @@ const TEAM_PRESETS = [
 ];
 
 const STEPS = [
-  { id: 0, label: 'Set', icon: '📦' },
-  { id: 1, label: 'Material', icon: '🎨' },
-  { id: 2, label: 'Color', icon: '🎯' },
-  { id: 3, label: 'Texto', icon: '✏️' },
-  { id: 4, label: 'Resumen', icon: '✅' },
+  { id: 0, label: 'Set', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> },
+  { id: 1, label: 'Material', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> },
+  { id: 2, label: 'Color', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> },
+  { id: 3, label: 'Texto', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> },
+  { id: 4, label: 'Resumen', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg> },
 ];
 
 const BASE_PRICE = 149;
@@ -223,7 +223,7 @@ export default function Configurator() {
             </div>
 
             <div className="cfg-color-section">
-              <label className="cfg-label">Color base</label>
+              <label className="cfg-label">Color del borde</label>
               <div className="cfg-color-row">
                 {BASE_COLORS.map(c => (
                   <button
@@ -277,7 +277,7 @@ export default function Configurator() {
             <div className="cfg-input-group">
               <div className="cfg-field">
                 <label className="cfg-field-label">
-                  <span className="cfg-field-icon">👤</span> Nombre
+                  <span className="cfg-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Nombre
                 </label>
                 <div className="cfg-input-wrap">
                   <input
@@ -293,7 +293,7 @@ export default function Configurator() {
               </div>
               <div className="cfg-field">
                 <label className="cfg-field-label">
-                  <span className="cfg-field-icon">🔢</span> Número
+                  <span className="cfg-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg></span> Número
                 </label>
                 <div className="cfg-input-wrap">
                   <input
@@ -308,7 +308,7 @@ export default function Configurator() {
               </div>
               <div className="cfg-field">
                 <label className="cfg-field-label">
-                  <span className="cfg-field-icon">💬</span> Frase
+                  <span className="cfg-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Frase
                 </label>
                 <div className="cfg-input-wrap">
                   <input
@@ -399,7 +399,7 @@ export default function Configurator() {
                       '--y': `${-Math.random() * 140 - 40}px`,
                       '--r': `${Math.random() * 360}deg`,
                       '--delay': `${i * 0.04}s`,
-                      background: ['#F5C518', '#2563EB', '#DC2626', '#1B8A4A', '#D4A037'][i % 5],
+                      background: ['#D4AF37', '#F5C518', '#FFFFFF', '#EAEAEF', '#111113'][i % 5],
                     }}
                   />
                 ))}
@@ -453,7 +453,10 @@ export default function Configurator() {
               <div className="cfg-3d-card">
                 <Coaster3D
                   color={baseColorHex}
-                  accentColor={typeof accentHex === 'string' && !accentHex.includes('gradient') ? accentHex : '#F5C518'}
+                  material={config.material}
+                  name={config.name}
+                  number={config.number}
+                  phrase={config.phrase}
                   height="100%"
                 />
                 {/* Text overlay on 3D */}
@@ -552,8 +555,8 @@ export default function Configurator() {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.15em;
-          color: var(--green);
-          background: rgba(27,138,74,0.1);
+          color: #D4AF37;
+          background: rgba(212,175,55,0.1);
           padding: 4px 14px;
           border-radius: var(--radius-full);
           margin-bottom: var(--space-md);
@@ -585,7 +588,7 @@ export default function Configurator() {
         }
         .cfg-progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, var(--green), #2BC866);
+          background: linear-gradient(90deg, #D4AF37, #F5C518);
           border-radius: 3px;
           transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -615,16 +618,16 @@ export default function Configurator() {
           color: var(--text-muted);
         }
         .cfg-progress-step--active .cfg-progress-dot {
-          background: var(--green);
-          border-color: var(--green);
-          color: #fff;
-          box-shadow: 0 4px 16px rgba(27,138,74,0.3);
+          background: #111113;
+          border-color: #111113;
+          color: #D4AF37;
+          box-shadow: 0 4px 16px rgba(0,0,0,0.1);
           transform: scale(1.1);
         }
         .cfg-progress-step--done .cfg-progress-dot {
-          background: rgba(27,138,74,0.15);
-          border-color: var(--green);
-          color: var(--green);
+          background: rgba(212,175,55,0.15);
+          border-color: #D4AF37;
+          color: #D4AF37;
         }
         .cfg-progress-label {
           font-size: 0.7rem;

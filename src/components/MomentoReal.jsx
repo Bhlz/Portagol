@@ -83,10 +83,9 @@ export default function MomentoReal() {
                 style={{ backgroundImage: `url(${cleanTableImg})` }}
               >
                 <div className="momento-coaster-preview">
-                  <div className="momento-coaster-ring" />
-                  <span className="momento-coaster-label">P</span>
+                  <img src="/images/portavasos-vista-aerea.jpg" alt="Portavasos Portagol" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
                 </div>
-                <span className="momento-label momento-label--good">Con PORTAGOL ✓</span>
+                <span className="momento-label momento-label--good">Con PORTAGOL <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline',verticalAlign:'middle'}}><polyline points="20 6 9 17 4 12"/></svg></span>
               </div>
             </div>
           </div>
@@ -95,7 +94,7 @@ export default function MomentoReal() {
           <div className="momento-slider-line" style={{ left: `${sliderPos}%` }}>
             <div className="momento-ball">
               <svg viewBox="0 0 32 32" width="40" height="40">
-                <circle cx="16" cy="16" r="14" fill="var(--carbon-700)" stroke="var(--yellow)" strokeWidth="2" />
+                <circle cx="16" cy="16" r="14" fill="var(--carbon-700)" stroke="#D4AF37" strokeWidth="2" />
                 {/* Pentagon pattern for soccer ball */}
                 <path d="M16 4 L20 12 L28 12 L22 18 L24 26 L16 22 L8 26 L10 18 L4 12 L12 12Z"
                   fill="none" stroke="var(--white)" strokeWidth="0.8" opacity="0.5" />
@@ -162,25 +161,13 @@ export default function MomentoReal() {
           width: 80px;
           height: 80px;
           border-radius: 50%;
-          background: linear-gradient(135deg, var(--green), #145c32);
+          background: #111113;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 4px 20px rgba(27, 138, 74, 0.3);
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
           position: relative;
-        }
-        .momento-coaster-ring {
-          position: absolute;
-          inset: 6px;
-          border: 2px solid var(--yellow);
-          border-radius: 50%;
-          opacity: 0.6;
-        }
-        .momento-coaster-label {
-          font-family: var(--font-heading);
-          font-weight: 900;
-          font-size: 1.5rem;
-          color: var(--white);
+          overflow: hidden;
         }
         .momento-label {
           position: absolute;
@@ -208,10 +195,10 @@ export default function MomentoReal() {
           top: 0;
           bottom: 0;
           width: 3px;
-          background: var(--yellow);
+          background: #D4AF37;
           transform: translateX(-50%);
           z-index: 5;
-          box-shadow: 0 0 12px rgba(245, 197, 24, 0.4);
+          box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
         }
         .momento-ball {
           position: absolute;
@@ -231,7 +218,7 @@ export default function MomentoReal() {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          border: 1px solid rgba(245, 197, 24, 0.15);
+          border: 1px solid rgba(212, 175, 55, 0.4);
           transform: translate(-50%, -50%) scale(1);
           pointer-events: none;
           animation: rippleOut 2s ease infinite;

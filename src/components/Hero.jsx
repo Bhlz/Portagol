@@ -67,38 +67,14 @@ export default function Hero() {
 
   return (
     <section ref={sectionRef} className="hero" id="hero">
-      {/* SVG Ribbons background */}
-      <svg className="hero-ribbons" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%"   stopColor="#F5C518" />
-            <stop offset="50%"  stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#DC2626" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M-100,400 C200,200 400,600 600,350 S900,100 1300,300"
-          stroke="url(#ribbonGrad)"
-          strokeWidth="3"
-          opacity="0.3"
-          strokeLinecap="round"
-          className="ribbon-path"
-        />
-        <path
-          d="M-100,500 C300,300 500,700 700,450 S1000,200 1400,400"
-          stroke="url(#ribbonGrad)"
-          strokeWidth="2"
-          opacity="0.15"
-          strokeLinecap="round"
-          className="ribbon-path"
-        />
-      </svg>
+      {/* Soccer Pitch 3D Background */}
+      <div className="hero-pitch" aria-hidden="true">
+        <div className="hero-pitch-bg" />
+        <div className="hero-pitch-glow" />
+      </div>
 
-      {/* Glow orbs — decorative only, pointer-events disabled */}
-      <div className="hero-glow hero-glow--yellow" aria-hidden="true" />
-      <div className="hero-glow hero-glow--blue"   aria-hidden="true" />
-      <div className="hero-glow hero-glow--green"  aria-hidden="true" />
-
+      {/* Removed messy glows for a cleaner premium look */}
+      
       <div className="hero-inner">
         <div className="hero-content">
           <h1 ref={h1Ref} className="hero-title">
@@ -113,15 +89,15 @@ export default function Hero() {
 
           <div ref={bulletsRef} className="hero-bullets">
             <div className="hero-bullet">
-              <span className="hero-bullet-icon">⬡</span>
+              <span className="hero-bullet-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               Antideslizante + impermeable
             </div>
             <div className="hero-bullet">
-              <span className="hero-bullet-icon">⬡</span>
+              <span className="hero-bullet-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               Hechos para durar toda la temporada
             </div>
             <div className="hero-bullet">
-              <span className="hero-bullet-icon">⬡</span>
+              <span className="hero-bullet-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               Personalizables (nombre, número, frase)
             </div>
           </div>
@@ -157,43 +133,28 @@ export default function Hero() {
           position: relative;
           padding: calc(var(--header-height) + var(--space-3xl)) var(--space-xl) var(--space-3xl);
           overflow: hidden;
+          background: #020804;
         }
-        .hero-ribbons {
+        .hero-pitch {
           position: absolute;
           inset: 0;
-          width: 100%;
-          height: 100%;
           z-index: 0;
+          overflow: hidden;
         }
-        .ribbon-path {
-          stroke-dasharray: 2000;
-          stroke-dashoffset: 2000;
-          animation: drawRibbon 3s ease forwards 0.5s;
-        }
-        @keyframes drawRibbon {
-          to { stroke-dashoffset: 0; }
-        }
-        .hero-glow {
+        .hero-pitch-bg {
           position: absolute;
-          border-radius: 50%;
-          filter: blur(120px);
+          inset: 0;
+          background-image: url('/images/background cancha.jpg.webp');
+          background-size: cover;
+          background-position: center bottom;
+          opacity: 0.8;
+        }
+        .hero-pitch-glow {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to bottom, rgba(2, 8, 4, 0.4) 0%, rgba(2, 8, 4, 0.9) 100%);
+          z-index: 1;
           pointer-events: none;
-          will-change: transform;
-        }
-        .hero-glow--yellow {
-          width: 500px; height: 500px;
-          background: rgba(245, 197, 24, 0.08);
-          top: 10%; right: 15%;
-        }
-        .hero-glow--blue {
-          width: 400px; height: 400px;
-          background: rgba(37, 99, 235, 0.06);
-          bottom: 15%; left: 10%;
-        }
-        .hero-glow--green {
-          width: 350px; height: 350px;
-          background: rgba(27, 138, 74, 0.05);
-          top: 40%; left: 35%;
         }
         .hero-inner {
           max-width: var(--max-width);
@@ -223,25 +184,45 @@ export default function Hero() {
           font-size: clamp(3rem, 7vw, 6rem);
           font-weight: 900;
           letter-spacing: 0.08em;
-          background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 50%, var(--yellow-warm) 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          color: #ffffff;
           line-height: 1;
         }
         .hero-title-sep {
           font-size: clamp(1.5rem, 3vw, 2.5rem);
-          color: #C4C4D0;
+          color: rgba(255, 255, 255, 0.4);
           line-height: 1.2;
         }
         .hero-title-tagline {
           font-size: clamp(1.5rem, 3vw, 2.5rem);
-          color: var(--text-primary);
+          color: #ffffff;
           line-height: 1.2;
+        }
+        .hero-glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(100px);
+          pointer-events: none;
+          z-index: 1;
+          will-change: transform;
+        }
+        .hero-glow--yellow {
+          width: 500px; height: 500px;
+          background: rgba(245, 197, 24, 0.12);
+          top: 10%; right: 15%;
+        }
+        .hero-glow--white {
+          width: 400px; height: 400px;
+          background: rgba(255, 255, 255, 0.08);
+          bottom: 15%; left: 10%;
+        }
+        .hero-glow--green {
+          width: 350px; height: 350px;
+          background: rgba(27, 138, 74, 0.15);
+          top: 40%; left: 35%;
         }
         .hero-sub {
           font-size: clamp(1rem, 1.5vw, 1.2rem);
-          color: var(--text-secondary);
+          color: rgba(255, 255, 255, 0.85);
           margin-bottom: var(--space-xl);
           max-width: 500px;
           line-height: 1.7;
@@ -258,10 +239,10 @@ export default function Hero() {
           align-items: center;
           gap: var(--space-sm);
           font-size: 0.9rem;
-          color: var(--text-secondary);
+          color: rgba(255, 255, 255, 0.85);
         }
         .hero-bullet-icon {
-          color: var(--green);
+          color: #D4AF37;
           font-size: 0.6rem;
         }
         .hero-ctas {

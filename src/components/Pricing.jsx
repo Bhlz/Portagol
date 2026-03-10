@@ -149,7 +149,7 @@ export default function Pricing() {
         .pricing-tab-bg {
           position: absolute;
           inset: 0;
-          background: var(--green);
+          background: #111113;
           border-radius: var(--radius-full);
           z-index: -1;
         }
@@ -174,16 +174,16 @@ export default function Pricing() {
           border-color: rgba(0,0,0,0.12);
         }
         .pricing-card--featured {
-          border-color: var(--green);
+          border-color: #D4AF37;
         }
         .pricing-card--featured.pricing-card--highlight {
-          box-shadow: 0 20px 60px rgba(27, 138, 74, 0.15);
+          box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
         }
         .pricing-badge {
           display: inline-block;
           padding: 4px 14px;
-          background: var(--green);
-          color: var(--white);
+          background: #111113;
+          color: #D4AF37;
           font-size: 0.7rem;
           font-weight: 700;
           text-transform: uppercase;
@@ -201,7 +201,7 @@ export default function Pricing() {
           font-size: 2.2rem;
           font-weight: 900;
           margin-bottom: var(--space-lg);
-          background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+          background: linear-gradient(135deg, #111113 0%, #3e3e47 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -228,7 +228,7 @@ export default function Pricing() {
           position: absolute;
           inset: -2px;
           border-radius: var(--radius-lg);
-          background: conic-gradient(from var(--angle, 0deg), transparent, var(--green), transparent, var(--yellow), transparent);
+          background: conic-gradient(from var(--angle, 0deg), transparent, #F5C518, transparent, #D4AF37, transparent);
           opacity: 0;
           z-index: -1;
           transition: opacity 0.5s;

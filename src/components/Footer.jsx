@@ -1,3 +1,5 @@
+import Logo from './Logo';
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -5,11 +7,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <div className="footer-logo">
-              <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
-                <circle cx="18" cy="18" r="16" stroke="var(--green)" strokeWidth="2.5" />
-                <path d="M18 6 L22 14 L30 14 L24 20 L26 28 L18 24 L10 28 L12 20 L6 14 L14 14Z" fill="var(--green)" opacity="0.8" />
-              </svg>
-              <span className="footer-brand-name">PORTAGOL</span>
+              <Logo className="footer-logo-svg" style={{ width: '120px', height: 'auto', display: 'block' }} />
             </div>
             <p className="footer-tagline">Cada mesa es una cancha. Cada bebida, un gol.</p>
           </div>
@@ -42,7 +40,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copy">© 2026 PORTAGOL. Todos los derechos reservados.</p>
-          <p className="footer-made">Hecho con ⚽ en México</p>
+          <p className="footer-made">Hecho con <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline',verticalAlign:'middle'}}><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg> en México</p>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Logo from './Logo';
 
 export default function Header() {
   const [compact, setCompact] = useState(false);
@@ -32,12 +33,11 @@ export default function Header() {
       className={`header glass ${compact ? 'header--compact' : ''}`}
     >
       <div className="header-inner">
-        <a href="#" className="header-logo" data-hover>
-          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-            <circle cx="18" cy="18" r="16" stroke="var(--green)" strokeWidth="2.5" />
-            <path d="M18 6 L22 14 L30 14 L24 20 L26 28 L18 24 L10 28 L12 20 L6 14 L14 14Z" fill="var(--green)" opacity="0.8" />
-          </svg>
-          <span className="header-brand">PORTAGOL</span>
+        <a href="#" className="header-logo" data-hover onClick={(e) => { e.preventDefault(); scrollTo('#hero'); }}>
+          <Logo
+            className="header-logo-svg"
+            style={{ width: 'auto', height: '36px', maxHeight: '36px', display: 'block' }}
+          />
         </a>
 
         <nav className={`header-nav ${menuOpen ? 'header-nav--open' : ''}`}>
@@ -75,13 +75,15 @@ export default function Header() {
           z-index: var(--z-header);
           height: var(--header-height);
           transition: all 0.5s var(--ease-out-expo);
-          border-bottom: 1px solid transparent;
+          border-bottom: 1px solid rgba(0,0,0,0.06);
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(20px) saturate(1.4);
         }
         .header--compact {
           height: var(--header-compact);
-          background: rgba(255, 255, 255, 0.92);
+          background: rgba(255, 255, 255, 0.98);
           backdrop-filter: blur(30px) saturate(1.6);
-          border-bottom: 1px solid rgba(0,0,0,0.06);
+          border-bottom: 1px solid rgba(0,0,0,0.08);
         }
         .header-inner {
           max-width: var(--max-width);
@@ -137,6 +139,12 @@ export default function Header() {
         .header-link:hover::after {
           width: 100%;
         }
+        .header-link--light {
+          color: rgba(255, 255, 255, 0.9);
+        }
+        .header-link--light:hover {
+          color: #ffffff;
+        }
         .header-cta {
           padding: 10px 24px;
           font-size: 0.85rem;
@@ -171,6 +179,9 @@ export default function Header() {
           border-radius: 2px;
           transition: all 0.3s;
         }
+        .header:not(.header--compact) .burger-line {
+          background: var(--text-primary);
+        }
         .burger-line.open:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
         .burger-line.open:nth-child(2) { opacity: 0; }
         .burger-line.open:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
@@ -197,6 +208,7 @@ export default function Header() {
             transform: translateX(0);
           }
           .header-link { font-size: 1.1rem; }
+          .header-link--light { color: var(--text-secondary); } /* Reset light color inside mobile menu */
         }
       `}</style>
     </header>

@@ -5,11 +5,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
-    { title: 'Diseño 2026', desc: 'Elegimos paleta, estilo y acabados.', icon: '🎨' },
-    { title: 'Corte preciso', desc: 'Medida perfecta, bordes limpios.', icon: '✂️' },
-    { title: 'Impresión', desc: 'Color estable, sin saturación barata.', icon: '🖨️' },
-    { title: 'Sellado', desc: 'Protección contra agua y manchas.', icon: '🛡️' },
-    { title: 'Entrega', desc: 'Listo para el próximo partido.', icon: '📦' },
+    { title: 'Diseño 2026', desc: 'Elegimos paleta, estilo y acabados.', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> },
+    { title: 'Corte preciso', desc: 'Medida perfecta, bordes limpios.', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg> },
+    { title: 'Impresión', desc: 'Color estable, sin saturación barata.', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> },
+    { title: 'Sellado', desc: 'Protección contra agua y manchas.', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> },
+    { title: 'Entrega', desc: 'Listo para el próximo partido.', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> },
 ];
 
 export default function Process() {
@@ -66,9 +66,9 @@ export default function Process() {
                     <svg className="process-ribbon" viewBox="0 0 4 600" preserveAspectRatio="none">
                         <defs>
                             <linearGradient id="processRibbonGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#F5C518" />
-                                <stop offset="50%" stopColor="#2563EB" />
-                                <stop offset="100%" stopColor="#DC2626" />
+                                <stop offset="0%" stopColor="#D4AF37" />
+                                <stop offset="50%" stopColor="#111113" />
+                                <stop offset="100%" stopColor="#D4AF37" />
                             </linearGradient>
                         </defs>
                         <line
@@ -85,8 +85,8 @@ export default function Process() {
                     {steps.map((step, i) => (
                         <div key={i} className="process-step">
                             <div className="process-dot" style={{
-                                background: ['#F5C518', '#F5C518', '#2563EB', '#2563EB', '#DC2626'][i],
-                                boxShadow: `0 0 20px ${['#F5C518', '#F5C518', '#2563EB', '#2563EB', '#DC2626'][i]}40`
+                                background: ['#D4AF37', '#111113', '#D4AF37', '#111113', '#D4AF37'][i],
+                                boxShadow: `0 0 20px ${['#D4AF37', '#000000', '#D4AF37', '#000000', '#D4AF37'][i]}40`
                             }}>
                                 <span>{step.icon}</span>
                             </div>

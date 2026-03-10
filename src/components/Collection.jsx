@@ -6,32 +6,34 @@ gsap.registerPlugin(ScrollTrigger);
 
 const collections = [
   {
-    title: 'Clásico Estadio',
-    desc: 'Minimal, limpio, elegante. Para quien quiere premium sin ruido.',
-    gradient: 'linear-gradient(135deg, #e8f5ec, #d4edda)',
-    accent: '#1B8A4A',
-    emoji: '🏟️',
+    title: 'Edición Clásica',
+    desc: 'Minimalista, limpio, elegante. Para quien quiere diseño premium sin ruido.',
+    accent: '#111113',
+    img: '/images/portavasos-vista-aerea.jpg',
+    bg: '#ffffff',
+    blend: true,
   },
   {
-    title: 'Fiesta Tricolor',
-    desc: 'Colores vivos + energía. La mesa se vuelve celebración.',
-    gradient: 'linear-gradient(135deg, #fef9e7, #fdf3cd)',
-    accent: '#F5C518',
-    emoji: '🎉',
+    title: 'Edición Oro',
+    desc: 'Detalles en dorado metálico. La mesa se vuelve una celebración premium.',
+    accent: '#D4AF37',
+    img: '/images/oro.png',
+    bg: '#ffffff',
   },
   {
     title: 'Noche de Partido',
-    desc: 'Oscuro premium + detalles brillantes. Perfecto para sala/bar.',
-    gradient: 'linear-gradient(135deg, #e8f0fe, #d4e4fc)',
-    accent: '#2563EB',
-    emoji: '🌙',
+    desc: 'Oscuro premium + detalles pulidos. Perfecto para sala o un bar moderno.',
+    accent: '#FFFFFF',
+    textWhite: true,
+    img: '/images/noche.png',
+    bg: '#ffffff',
   },
   {
     title: 'Personalizado',
-    desc: 'Tu nombre, tu número, tu frase. Hecho para tu crew.',
-    gradient: 'linear-gradient(135deg, #fce8e8, #f8d4d4)',
-    accent: '#DC2626',
-    emoji: '✏️',
+    desc: 'Tu nombre, tu número, tu frase. Grabado especialmente para ti.',
+    accent: '#D4AF37',
+    img: '/images/personalizado.png',
+    bg: '#ffffff',
   },
 ];
 
@@ -86,13 +88,12 @@ export default function Collection() {
               className="collection-card"
               style={{ '--card-accent': c.accent }}
             >
-              <div className="collection-card-visual" style={{ background: c.gradient }}>
-                <div className="collection-card-emoji">{c.emoji}</div>
-                {/* Decorative coaster circle */}
-                <div className="collection-card-coaster">
-                  <div className="collection-card-ring" style={{ borderColor: c.accent }} />
-                  <div className="collection-card-inner-ring" />
-                </div>
+              <div className="collection-card-visual" style={{ background: c.bg }}>
+                <img
+                  src={c.img}
+                  alt={c.title}
+                  className="collection-card-img"
+                />
                 {/* Shine overlay */}
                 <div className="collection-card-shine" />
               </div>
@@ -150,42 +151,26 @@ export default function Collection() {
           box-shadow: 0 24px 72px rgba(0,0,0,0.12);
         }
         .collection-card-visual {
-          height: 220px;
+          height: 260px;
           position: relative;
           display: flex;
           align-items: center;
           justify-content: center;
           overflow: hidden;
         }
-        .collection-card-emoji {
-          font-size: 2.5rem;
-          position: absolute;
-          top: var(--space-md);
-          right: var(--space-md);
-          opacity: 0.3;
-        }
-        .collection-card-coaster {
-          width: 100px;
-          height: 100px;
-          border-radius: 50%;
-          background: rgba(0,0,0,0.06);
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .collection-card-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
           position: relative;
+          z-index: 2;
+          transition: transform 0.4s ease;
+          display: block;
+          padding: 8px;
+          box-sizing: border-box;
         }
-        .collection-card-ring {
-          position: absolute;
-          inset: 8px;
-          border: 2px solid;
-          border-radius: 50%;
-          opacity: 0.5;
-        }
-        .collection-card-inner-ring {
-          width: 30px;
-          height: 30px;
-          border-radius: 50%;
-          background: rgba(0,0,0,0.06);
+        .collection-card:hover .collection-card-img {
+          transform: scale(1.04);
         }
         .collection-card-shine {
           position: absolute;
@@ -207,7 +192,7 @@ export default function Collection() {
         }
         .collection-card-desc {
           font-size: 0.9rem;
-          color: var(--text-muted);
+          color: var(--text-secondary);
           line-height: 1.6;
         }
         .collection-card-border {

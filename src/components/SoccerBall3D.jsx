@@ -259,11 +259,11 @@ function Scene() {
             <SoccerBallMesh />
             <DottedSphere />
 
-            <OrbitRing radius={2.4} color="#2563EB" tilt={[-0.3, 0.5, 0.1]} speed={-0.18} />
-            <OrbitRing radius={2.0} color="#DC2626" tilt={[0.6, -0.3, -0.2]} speed={0.32} />
+            <OrbitRing radius={2.4} color="#FFFFFF" tilt={[-0.3, 0.5, 0.1]} speed={-0.18} />
+            <OrbitRing radius={2.0} color="#F5C518" tilt={[0.6, -0.3, -0.2]} speed={0.32} />
 
-            <OrbitDot radius={2.4} color="#2563EB" tilt={[-0.3, 0.5, 0.1]} speed={-0.18} size={0.04} />
-            <OrbitDot radius={2.0} color="#DC2626" tilt={[0.6, -0.3, -0.2]} speed={0.32} size={0.04} />
+            <OrbitDot radius={2.4} color="#FFFFFF" tilt={[-0.3, 0.5, 0.1]} speed={-0.18} size={0.04} />
+            <OrbitDot radius={2.0} color="#F5C518" tilt={[0.6, -0.3, -0.2]} speed={0.32} size={0.04} />
 
             <OrbitControls
                 enableZoom={false}
@@ -307,7 +307,7 @@ export default function SoccerBall3D({ height = '100%' }) {
         >
             {mounted ? (
                 <Canvas
-                    camera={{ position: [0, 0.5, 5.5], fov: 40 }}
+                    camera={{ position: [0, 0.5, 7.5], fov: 45 }}
                     dpr={[1, 2]}
                     gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
                     style={{ background: 'transparent' }}

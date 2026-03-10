@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Coaster3D from './Coaster3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,26 +8,26 @@ const features = [
   {
     title: 'Agarre que no se mueve',
     text: 'Base antideslizante para que el vaso se quede donde debe, incluso en el gol del minuto 90.',
-    icon: '🔒',
-    color: '#1B8A4A',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
+    color: '#111113',
   },
   {
     title: 'Impermeable de verdad',
     text: 'Sellado para sudor del vaso, agua, refresco, lo que sea. Limpias en 3 segundos.',
-    icon: '💧',
-    color: '#2563EB',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2C6 10 4 14 4 16a8 8 0 0 0 16 0c0-2-2-6-8-14z"/></svg>,
+    color: '#111113',
   },
   {
     title: 'Resistente a calor y uso rudo',
     text: 'Café, té, bebidas calientes: el material aguanta sin deformarse.',
-    icon: '🔥',
-    color: '#DC2626',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>,
+    color: '#111113',
   },
   {
     title: 'Acabado premium (se nota al toque)',
     text: 'Textura y brillo tipo barniz suave. Se ve caro. Se siente caro.',
-    icon: '✨',
-    color: '#F5C518',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+    color: '#D4AF37',
   },
 ];
 
@@ -68,10 +67,16 @@ export default function ProductDetails() {
         </div>
 
         <div className="pd-layout">
-          {/* Sticky 3D */}
+          {/* Product Images Showcase */}
           <div className="pd-sticky">
-            <div className="pd-3d-container">
-              <Coaster3D height="400px" />
+            <div className="pd-image-gallery">
+              <div className="pd-image-main">
+                <img src="/images/portavasos-vista-aerea.jpg" alt="Portagol vista aérea" />
+              </div>
+              <div className="pd-image-grid">
+                <img src="/images/portavasos- vistas- producto.PNG" alt="Portagol vista lateral" />
+                <img src="/images/portavasos- vistas- producto.PNG" alt="Portagol detalle" />
+              </div>
             </div>
           </div>
 
@@ -114,11 +119,36 @@ export default function ProductDetails() {
           position: sticky;
           top: calc(var(--header-height) + var(--space-xl));
         }
-        .pd-3d-container {
-          background: radial-gradient(circle, rgba(27, 138, 74, 0.06) 0%, transparent 70%);
+        .pd-image-gallery {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-md);
+        }
+        .pd-image-main {
+          background: #ffffff;
           border-radius: var(--radius-xl);
-          border: 1px solid rgba(255,255,255,0.04);
           overflow: hidden;
+        }
+        .pd-image-main img {
+          width: 100%;
+          border-radius: var(--radius-xl);
+          object-fit: contain;
+          background: #ffffff;
+          aspect-ratio: 4/3;
+          display: block;
+        }
+        .pd-image-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: var(--space-md);
+        }
+        .pd-image-grid img {
+          width: 100%;
+          border-radius: var(--radius-lg);
+          box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+          object-fit: contain;
+          background: #F5F5F7;
+          aspect-ratio: 1;
         }
         .pd-features {
           display: flex;
@@ -176,10 +206,7 @@ export default function ProductDetails() {
           .pd-sticky {
             position: relative;
             top: 0;
-          }
-          .pd-3d-container {
-            max-width: 350px;
-            margin: 0 auto;
+            margin-bottom: var(--space-2xl);
           }
         }
       `}</style>

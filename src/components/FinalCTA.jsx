@@ -52,7 +52,7 @@ export default function FinalCTA() {
                         </linearGradient>
                         <linearGradient id="finalRibbonR" x1="100%" y1="0%" x2="0%" y2="0%">
                             <stop offset="0%" stopColor="transparent" />
-                            <stop offset="100%" stopColor="#DC2626" />
+                            <stop offset="100%" stopColor="#111113" />
                         </linearGradient>
                     </defs>
                     <path className="final-ribbon-left" d="M0,100 Q300,50 600,100" stroke="url(#finalRibbonL)" strokeWidth="2" opacity="0.5" />
@@ -103,7 +103,7 @@ export default function FinalCTA() {
           width: 600px;
           height: 600px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(27, 138, 74, 0.12) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
